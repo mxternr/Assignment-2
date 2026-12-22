@@ -68,7 +68,7 @@ Driver (associated with Vehicle via composition / aggregation)
 
 ## D. Screenshots
 
-![Program Output](docs/screenshots/output.png)
+![Program Output](docs/screenshots/uml-diagram.png)
 
 *(Console output showing polymorphic execution of `Car`, `Motorcycle`, and `Truck` along with `Driver` assignment and aggregation.)*
 
@@ -79,9 +79,3 @@ Driver (associated with Vehicle via composition / aggregation)
 Using inheritance significantly simplified the design by centralizing shared properties (`brand`, `year`, `driver`) and validation logic inside the abstract `Vehicle` class. Calling setters inside every constructor ensured that invalid data (such as `null` strings or negative numbers) is caught right at object creation without duplicating validation checks.
 
 Method overriding made it easy to customize behavior for each vehicle type without complicating the main loop. By calling `v.startEngine()`, `v.displayInfo()`, and `v.stopEngine()` on a polymorphic `Vehicle[]` array, each object automatically executed its own specialized version of those methods. Designing the project also helped clarify the practical differences between Java's four access modifiers: keeping `brand` and `year` `protected`, making `driver` `private` because subclasses don't access it directly, and using `default` (package-private) access for `capacity` in `Truck`.
-
----
-
-## Project Structure
-
-```text
